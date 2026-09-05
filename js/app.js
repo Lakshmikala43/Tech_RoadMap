@@ -1478,14 +1478,13 @@ function renderNavbar() {
           </div>
         </div>
 
-        <!-- Desktop Navigation Tabs (No emoji on Job Ready) -->
+        <!-- Desktop Navigation Tabs -->
         <div class="hidden md:flex items-center gap-1 bg-emerald-50/70 p-1.5 rounded-xl border border-emerald-100">
           <button onclick="setTab('home')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'home' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Home</button>
           <button onclick="setTab('roadmaps')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'roadmaps' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Roadmaps</button>
           <button onclick="setTab('technologies')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'technologies' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Technologies</button>
           <button onclick="setTab('resources')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'resources' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Resources</button>
           <button onclick="setTab('dashboard')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'dashboard' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Dashboard</button>
-          <button onclick="setTab('job-readiness')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'job-readiness' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Job Ready</button>
         </div>
 
         <!-- Action Items (Login Button in top right corner) -->
@@ -1523,7 +1522,6 @@ function renderNavbar() {
         <button onclick="setTab('roadmaps')" class="${state.activeTab === 'roadmaps' ? 'text-emerald-600 font-bold' : 'text-slate-600'}">Roadmaps</button>
         <button onclick="setTab('technologies')" class="${state.activeTab === 'technologies' ? 'text-emerald-600 font-bold' : 'text-slate-600'}">Tech</button>
         <button onclick="setTab('dashboard')" class="${state.activeTab === 'dashboard' ? 'text-emerald-600 font-bold' : 'text-slate-600'}">Dashboard</button>
-        <button onclick="setTab('job-readiness')" class="${state.activeTab === 'job-readiness' ? 'text-emerald-700 font-bold' : 'text-slate-600'}">Job Ready</button>
       </div>
     </nav>
   `;
@@ -2355,7 +2353,7 @@ function renderFooter() {
           <button onclick="setTab('home')" class="hover:text-emerald-400 transition-colors">Home</button>
           <button onclick="setTab('roadmaps')" class="hover:text-emerald-400 transition-colors">Roadmaps</button>
           <button onclick="setTab('resources')" class="hover:text-emerald-400 transition-colors">Resources</button>
-          <button onclick="setTab('job-readiness')" class="hover:text-emerald-400 transition-colors">Job Readiness</button>
+          <button onclick="setTab('dashboard')" class="hover:text-emerald-400 transition-colors">Dashboard</button>
           <a href="https://github.com" target="_blank" class="hover:text-emerald-400 transition-colors">GitHub</a>
           <a href="https://linkedin.com" target="_blank" class="hover:text-emerald-400 transition-colors">LinkedIn</a>
         </div>
@@ -2373,15 +2371,13 @@ function renderApp() {
   if (state.activeTab === 'home') {
     mainContent = renderHero() + renderFresherAdviceSection() + renderHomeMilestoneSection();
   } else if (state.activeTab === 'roadmaps') {
-    mainContent = renderRoadmapView() + renderHomeMilestoneSection();
+    mainContent = renderRoadmapView();
   } else if (state.activeTab === 'technologies') {
     mainContent = renderTechnologyExplorer();
   } else if (state.activeTab === 'resources') {
     mainContent = renderResourcesHub();
   } else if (state.activeTab === 'dashboard') {
     mainContent = renderDashboard();
-  } else if (state.activeTab === 'job-readiness') {
-    mainContent = renderJobReadiness();
   }
 
   root.innerHTML = `
