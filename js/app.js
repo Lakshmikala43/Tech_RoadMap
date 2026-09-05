@@ -2080,133 +2080,7 @@ function renderFresherAdviceSection() {
   `;
 }
 
-// 4-Step Progression Section requested for the bottom of Home Page
-function renderHomeMilestoneSection() {
-  return `
-    <section class="py-12 px-4 lg:px-8 max-w-7xl mx-auto border-t border-slate-200 mt-8">
-      <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 uppercase tracking-wider">Fresher Execution Progression</span>
-        <h2 class="text-3xl font-extrabold text-slate-900">Career Milestone Roadmap</h2>
-        <p class="text-slate-600 text-sm">Follow this precise 4-step sequence to build production skills and transition smoothly into engineering roles.</p>
-      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        
-        <!-- 1. FUNDAMENTALS -->
-        <div class="glass-panel p-6 rounded-2xl border border-emerald-300 bg-emerald-50/50 hover:shadow-xl hover:shadow-emerald-500/10 transition-all flex flex-col justify-between relative overflow-hidden group">
-          <div class="space-y-4 relative z-10">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center text-lg shadow-md shadow-emerald-600/20">
-                ✓
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
-                <span>Completed</span>
-                <span>✓</span>
-              </span>
-            </div>
-
-            <div>
-              <span class="text-xs font-mono text-emerald-700 font-bold uppercase tracking-wider block">Step 1</span>
-              <h3 class="text-lg font-black text-slate-900 mt-1">1. FUNDAMENTALS</h3>
-              <p class="text-sm font-semibold text-emerald-900 mt-2 bg-white/90 p-3 rounded-xl border border-emerald-200 font-mono shadow-sm">
-                HTML5 → CSS3 → JavaScript
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-3 border-t border-emerald-200/80 flex items-center justify-between text-xs font-semibold text-slate-600">
-            <span>Foundational Core</span>
-            <span class="text-emerald-700 font-bold">100% Complete</span>
-          </div>
-        </div>
-
-        <!-- 2. CORE FRAMEWORK -->
-        <div class="glass-panel p-6 rounded-2xl border border-emerald-400 bg-white hover:shadow-xl hover:shadow-emerald-500/10 transition-all flex flex-col justify-between relative overflow-hidden group pulse-active">
-          <div class="space-y-4 relative z-10">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white font-black flex items-center justify-center text-lg shadow-md shadow-emerald-500/20">
-                2
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white border border-emerald-500 flex items-center gap-1">
-                <span>In Progress</span>
-                <span class="animate-pulse">⚡</span>
-              </span>
-            </div>
-
-            <div>
-              <span class="text-xs font-mono text-emerald-700 font-bold uppercase tracking-wider block">Step 2</span>
-              <h3 class="text-lg font-black text-slate-900 mt-1">2. CORE FRAMEWORK</h3>
-              <p class="text-sm font-semibold text-emerald-800 mt-2 bg-emerald-50/80 p-3 rounded-xl border border-emerald-200 font-mono">
-                React.js & State Management
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-600">
-            <span>Active Focus</span>
-            <span class="text-emerald-700 font-bold">Current Target</span>
-          </div>
-        </div>
-
-        <!-- 3. ADVANCED ARCHITECTURE -->
-        <div class="glass-panel p-6 rounded-2xl border border-slate-200 bg-white hover:shadow-lg transition-all flex flex-col justify-between relative overflow-hidden group">
-          <div class="space-y-4 relative z-10">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 font-black flex items-center justify-center text-lg border border-slate-200">
-                3
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1">
-                <span>Next Up</span>
-                <span>🎯</span>
-              </span>
-            </div>
-
-            <div>
-              <span class="text-xs font-mono text-slate-500 font-bold uppercase tracking-wider block">Step 3</span>
-              <h3 class="text-lg font-black text-slate-900 mt-1">3. ADVANCED ARCHITECTURE</h3>
-              <p class="text-sm font-semibold text-slate-700 mt-2 bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono">
-                TypeScript & Next.js SSR
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>Upcoming Stage</span>
-            <span class="text-slate-600 font-bold">Stage 3</span>
-          </div>
-        </div>
-
-        <!-- 4. JOB READY MILESTONE -->
-        <div class="glass-panel p-6 rounded-2xl border border-emerald-600 bg-gradient-to-br from-emerald-600 to-teal-700 text-white hover:shadow-xl transition-all flex flex-col justify-between relative overflow-hidden group shadow-md">
-          <div class="space-y-4 relative z-10">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 rounded-xl bg-white/20 text-white font-black flex items-center justify-center text-lg backdrop-blur-sm">
-                🚀
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20 text-white border border-white/30 backdrop-blur-sm">
-                Target
-              </span>
-            </div>
-
-            <div>
-              <span class="text-xs font-mono text-emerald-100 font-bold uppercase tracking-wider block">Step 4</span>
-              <h3 class="text-lg font-black text-white mt-1">4. JOB READY MILESTONE</h3>
-              <p class="text-sm font-semibold text-white mt-2 bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/20 font-mono">
-                Projects + ATS Resume + Interviews
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-3 border-t border-white/20 flex items-center justify-between text-xs font-medium text-emerald-100">
-            <span>Career Goal</span>
-            <span class="text-white font-bold">Get Hired 🎯</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  `;
-}
 
 function renderTechModal() {
   if (!state.activeTechModal) return '';
@@ -2364,7 +2238,7 @@ function renderApp() {
 
   let mainContent = '';
   if (state.activeTab === 'home') {
-    mainContent = renderHero() + renderFresherAdviceSection() + renderHomeMilestoneSection();
+    mainContent = renderHero() + renderFresherAdviceSection();
   } else if (state.activeTab === 'roadmaps') {
     mainContent = renderRoadmapView();
   } else if (state.activeTab === 'technologies') {
