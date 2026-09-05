@@ -1487,8 +1487,14 @@ function renderNavbar() {
           <button onclick="setTab('dashboard')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'dashboard' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Dashboard</button>
         </div>
 
-        <!-- Action Items (Login Button in top right corner) -->
+        <!-- Action Items (Find My Path & Login Button in top right corner) -->
         <div class="flex items-center gap-3">
+          <!-- Quiz Trigger -->
+          <button onclick="openQuiz()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:border-emerald-500 hover:bg-emerald-100 transition-colors">
+            ${getIconSvg('search', 'w-4 h-4')}
+            <span>Find My Path</span>
+          </button>
+
           <!-- User Authentication Account Button in Top Right Corner -->
           ${state.currentUser ? `
             <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 shadow-sm">
