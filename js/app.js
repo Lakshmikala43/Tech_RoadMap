@@ -1408,14 +1408,20 @@ window.closeTechModal = function() {
   renderApp();
 };
 
+function applyThemeClass() {
+  if (state.isDarkTheme) {
+    document.body.classList.add('dark-theme');
+    document.documentElement.classList.add('dark');
+  } else {
+    document.body.classList.remove('dark-theme');
+    document.documentElement.classList.remove('dark');
+  }
+}
+
 window.toggleTheme = function() {
   state.isDarkTheme = !state.isDarkTheme;
   saveState();
-  if (!state.isDarkTheme) {
-    document.body.classList.add('light-theme');
-  } else {
-    document.body.classList.remove('light-theme');
-  }
+  applyThemeClass();
   renderApp();
 };
 
@@ -2556,9 +2562,7 @@ function renderApp() {
 
 // Initialize application on load
 function initApp() {
-  if (!state.isDarkTheme) {
-    document.body.classList.add('light-theme');
-  }
+  applyThemeClass();
   renderApp();
 }
 

@@ -1,5 +1,5 @@
 /* Custom styles & animations for Roadmap for Fresher Engineers */
-/* Primary Theme: Crisp White & Emerald Green */
+/* Primary Theme: Crisp White & Emerald Green (Light Mode) / Deep Slate & Emerald (Dark Mode) */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
 
@@ -17,18 +17,20 @@
   --border-emerald: #a7f3d0;
 }
 
-.dark-theme {
-  --bg-primary: #064e3b;
-  --bg-secondary: #047857;
-  --bg-card: #065f46;
-  --bg-mint: #022c22;
-  --text-main: #f0fdf4;
-  --text-muted: #a7f3d0;
-  --accent-emerald: #34d399;
-  --accent-emerald-light: #6ee7b7;
+body.dark-theme {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: #1e293b;
+  --bg-mint: #064e3b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-emerald: #10b981;
+  --accent-emerald-light: #34d399;
   --accent-mint: #064e3b;
-  --border-color: #047857;
+  --border-color: #334155;
   --border-emerald: #059669;
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
 }
 
 body {
@@ -51,6 +53,9 @@ code, pre {
 ::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
+.dark-theme ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
 ::-webkit-scrollbar-thumb {
   background: #10b981;
   border-radius: 4px;
@@ -59,19 +64,71 @@ code, pre {
   background: #059669;
 }
 
-/* Glassmorphism Effect - Green & White */
+/* Glassmorphism Effect - Light Mode vs Dark Mode */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(16, 185, 129, 0.18);
   box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.05);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.dark-theme .glass-panel {
-  background: rgba(6, 78, 59, 0.85);
-  border: 1px solid rgba(52, 211, 153, 0.2);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.2);
+body.dark-theme .glass-panel {
+  background: rgba(30, 41, 59, 0.92) !important;
+  border: 1px solid rgba(51, 65, 85, 0.8) !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Dark Theme Overrides for Text, Cards, Modals, Inputs & Navbar */
+body.dark-theme nav {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-color: #334155 !important;
+}
+
+body.dark-theme .bg-white {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+body.dark-theme .bg-slate-50 {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+body.dark-theme .bg-emerald-50\/70,
+body.dark-theme .bg-emerald-50\/80,
+body.dark-theme .bg-emerald-50\/50,
+body.dark-theme .bg-emerald-50 {
+  background-color: rgba(6, 78, 59, 0.4) !important;
+  border-color: #047857 !important;
+}
+
+body.dark-theme .text-slate-900,
+body.dark-theme .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+body.dark-theme .text-slate-700,
+body.dark-theme .text-slate-600,
+body.dark-theme .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+
+body.dark-theme .border-slate-100,
+body.dark-theme .border-slate-200 {
+  border-color: #334155 !important;
+}
+
+body.dark-theme input,
+body.dark-theme select {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+body.dark-theme input::placeholder {
+  color: #64748b !important;
 }
 
 /* Timeline Connected Nodes Visualizer */
@@ -115,6 +172,12 @@ code, pre {
 /* Custom Green Gradient Text */
 .gradient-text-emerald {
   background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.dark-theme .gradient-text-emerald {
+  background: linear-gradient(135deg, #34d399 0%, #6ee7b7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -166,6 +229,14 @@ code, pre {
   pointer-events: none;
 }
 
+body.dark-theme .orb-glow-1 {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(15, 23, 42, 0) 70%);
+}
+
+body.dark-theme .orb-glow-2 {
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.2) 0%, rgba(15, 23, 42, 0) 70%);
+}
+
 /* Hide scrollbar helper */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -174,4 +245,3 @@ code, pre {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-
