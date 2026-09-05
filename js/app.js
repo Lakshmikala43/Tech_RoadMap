@@ -1485,10 +1485,7 @@ function renderNavbar() {
           <button onclick="setTab('technologies')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'technologies' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Technologies</button>
           <button onclick="setTab('resources')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'resources' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Resources</button>
           <button onclick="setTab('dashboard')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'dashboard' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Dashboard</button>
-          <button onclick="setTab('job-readiness')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 ${state.activeTab === 'job-readiness' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-emerald-800 hover:bg-emerald-100/60'}">
-            <span>Job Ready</span>
-            <span class="text-xs px-1.5 py-0.2 rounded-full bg-emerald-950/20 text-emerald-900 font-bold">${calculateJobReadinessScore()}%</span>
-          </button>
+          <button onclick="setTab('job-readiness')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'job-readiness' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Job Ready</button>
         </div>
 
         <!-- Action Items (Login Button in top right corner) -->
@@ -1616,15 +1613,9 @@ function renderHero() {
                 </div>
               </div>
 
-              <!-- Track Progress Bar -->
-              <div class="mt-6 pt-4 border-t border-slate-100">
-                <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-                  <span class="text-slate-500">Track Progress</span>
-                  <span class="text-emerald-700 font-bold">${progress}%</span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-600 transition-all duration-500" style="width: ${progress}%"></div>
-                </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-700">
+                <span>View Syllabus Roadmap</span>
+                <span class="group-hover:translate-x-1 transition-transform">Explore →</span>
               </div>
             </div>
           `;
@@ -1637,8 +1628,6 @@ function renderHero() {
 function renderRoadmapView() {
   const currentPath = CAREER_PATHS.find(c => c.id === state.selectedCareerId) || CAREER_PATHS[0];
   const nodes = ROADMAPS[state.selectedCareerId] || [];
-  const progress = getTrackProgress(state.selectedCareerId);
-  const completedCount = nodes.filter(n => state.completedNodes.has(n.id)).length;
 
   return `
     <section class="py-8 px-4 lg:px-8 max-w-7xl mx-auto">
@@ -1655,53 +1644,19 @@ function renderRoadmapView() {
 
       <!-- Selected Roadmap Header Card -->
       <div class="glass-panel p-6 sm:p-8 rounded-2xl border border-emerald-100 bg-white mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
-        <div class="space-y-2 max-w-2xl">
+        <div class="space-y-2 max-w-3xl">
           <div class="flex items-center gap-3">
             <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 uppercase tracking-widest">${currentPath.badge}</span>
-            <span class="text-xs text-slate-500 font-medium">${nodes.length} Key Technology Nodes</span>
+            <span class="text-xs text-slate-500 font-medium">${nodes.length} Structured Technology Modules</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-black text-slate-900">${currentPath.title} Roadmap</h1>
+          <h1 class="text-3xl sm:text-4xl font-black text-slate-900">${currentPath.title} Syllabus Roadmap</h1>
           <p class="text-slate-600 text-sm leading-relaxed">${currentPath.description}</p>
-        </div>
-
-        <!-- Overall Progress Box -->
-        <div class="bg-emerald-50/80 p-5 rounded-xl border border-emerald-200 min-w-[240px] text-center space-y-2">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-600">
-            <span>Skill Completion</span>
-            <span class="text-emerald-700 font-mono font-bold">${completedCount} / ${nodes.length}</span>
-          </div>
-          <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-600 transition-all duration-500" style="width: ${progress}%"></div>
-          </div>
-          <p class="text-xs text-slate-600 font-medium pt-1">${progress === 100 ? '🎉 Track 100% Mastered!' : `${100 - progress}% remaining to become job-ready`}</p>
-        </div>
-      </div>
-
-      <!-- Roadmap Flow Legend -->
-      <div class="flex flex-wrap items-center justify-between gap-4 bg-emerald-50/40 p-4 rounded-xl border border-emerald-100 mb-8 text-xs font-semibold text-slate-600">
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-emerald-600"></span>
-          <span>Completed Skill</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Recommended Next Target</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-slate-300"></span>
-          <span>Pending Milestone</span>
-        </div>
-        <div class="text-slate-500">
-          💡 Click any technology node for detailed syllabus & resources.
         </div>
       </div>
 
       <!-- Interactive Connected Node List Visualizer -->
       <div class="relative space-y-6">
         ${nodes.map((node, index) => {
-          const isCompleted = state.completedNodes.has(node.id);
-          const nextTargetNode = getNextRecommendedSkill(state.selectedCareerId);
-          const isNextTarget = nextTargetNode && nextTargetNode.id === node.id;
           const stageInfo = ROADMAP_STAGES.find(s => s.id === node.stage) || { title: node.stage };
 
           return `
@@ -1711,12 +1666,12 @@ function renderRoadmapView() {
               ${index < nodes.length - 1 ? `<div class="node-line-vertical"></div>` : ''}
 
               <!-- Timeline Node Marker Icon -->
-              <div onclick="toggleNode('${node.id}', event)" class="absolute left-0 top-3 w-8 sm:w-10 h-8 sm:h-10 rounded-full flex items-center justify-center cursor-pointer transition-all z-10 ${isCompleted ? 'bg-emerald-600 text-white font-bold shadow-lg shadow-emerald-500/30' : isNextTarget ? 'bg-emerald-500 text-white font-bold pulse-active' : 'bg-white text-slate-600 border border-slate-300 hover:border-emerald-500'}" title="${isCompleted ? 'Mark as Incomplete' : 'Mark as Completed'}">
-                ${isCompleted ? getIconSvg('check', 'w-5 h-5') : `<span class="font-mono text-sm">${index + 1}</span>`}
+              <div onclick="openTechModal('${node.id}')" class="absolute left-0 top-3 w-8 sm:w-10 h-8 sm:h-10 rounded-full flex items-center justify-center cursor-pointer transition-all z-10 bg-emerald-600 text-white font-bold shadow-md shadow-emerald-600/20" title="View Syllabus">
+                <span class="font-mono text-sm">${index + 1}</span>
               </div>
 
               <!-- Technology Node Card -->
-              <div onclick="openTechModal('${node.id}')" class="glass-panel p-5 sm:p-6 rounded-2xl border ${isCompleted ? 'border-emerald-300 bg-emerald-50/40' : isNextTarget ? 'border-emerald-500 bg-emerald-50/80 shadow-lg shadow-emerald-500/10' : 'border-slate-200 bg-white'} hover:border-emerald-400 transition-all cursor-pointer group">
+              <div onclick="openTechModal('${node.id}')" class="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 bg-white hover:border-emerald-400 transition-all cursor-pointer group shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   
                   <div class="space-y-2 max-w-3xl">
@@ -1726,10 +1681,8 @@ function renderRoadmapView() {
                       <span class="text-xs text-slate-500 font-mono flex items-center gap-1">⏱️ ${node.estimatedDuration}</span>
                     </div>
 
-                    <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors flex items-center gap-3">
-                      <span>${node.name}</span>
-                      ${isCompleted ? `<span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">✓ Mastered</span>` : ''}
-                      ${isNextTarget && !isCompleted ? `<span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-600 text-white border border-emerald-500">🎯 Focus Skill</span>` : ''}
+                    <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                      ${node.name}
                     </h3>
 
                     <p class="text-sm text-slate-600 leading-relaxed">${node.whyImportant}</p>
@@ -1743,11 +1696,10 @@ function renderRoadmapView() {
                   </div>
 
                   <!-- Actions Column -->
-                  <div class="flex sm:flex-col items-center justify-between sm:justify-center gap-3 border-t sm:border-t-0 sm:border-l border-slate-200 pt-3 sm:pt-0 sm:pl-6">
-                    <button onclick="toggleNode('${node.id}', event)" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${isCompleted ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200' : 'bg-slate-100 text-slate-800 hover:bg-emerald-600 hover:text-white border border-slate-300'}">
-                      ${isCompleted ? '✓ Completed' : 'Mark Complete'}
-                    </button>
-                    <span class="text-xs font-semibold text-emerald-700 hover:underline">Syllabus Details →</span>
+                  <div class="flex sm:flex-col items-center justify-between sm:justify-center gap-3 border-t sm:border-t-0 sm:border-l border-slate-200 pt-3 sm:pt-0 sm:pl-6 min-w-[150px]">
+                    <span class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 group-hover:bg-emerald-600 group-hover:text-white transition-all text-center w-full">
+                      Open Syllabus →
+                    </span>
                   </div>
 
                 </div>
@@ -1807,39 +1759,29 @@ function renderTechnologyExplorer() {
             <option value="advanced" ${state.filterDifficulty === 'advanced' ? 'selected' : ''}>Advanced</option>
           </select>
 
-          <select onchange="state.filterStatus = this.value; renderApp();" class="px-3.5 py-2.5 rounded-xl bg-slate-50 text-slate-800 text-xs font-semibold border border-slate-200 focus:outline-none">
-            <option value="all" ${state.filterStatus === 'all' ? 'selected' : ''}>All Statuses</option>
-            <option value="completed" ${state.filterStatus === 'completed' ? 'selected' : ''}>Completed Skills</option>
-            <option value="pending" ${state.filterStatus === 'pending' ? 'selected' : ''}>Pending Skills</option>
-          </select>
-
         </div>
 
       </div>
 
       <!-- Results Count -->
       <div class="text-xs text-slate-500 font-semibold">
-        Showing ${filtered.length} matching technologies
+        Showing ${filtered.length} matching technology syllabi
       </div>
 
       <!-- Tech Cards Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         ${filtered.map(tech => {
-          const isCompleted = state.completedNodes.has(tech.id);
-
           return `
-            <div class="glass-panel p-6 rounded-2xl border ${isCompleted ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-white'} hover:border-emerald-500 transition-all flex flex-col justify-between group shadow-sm">
+            <div onclick="openTechModal('${tech.id}')" class="glass-panel p-6 rounded-2xl border border-slate-200 bg-white hover:border-emerald-500 transition-all flex flex-col justify-between group shadow-sm cursor-pointer">
               <div class="space-y-4">
                 
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold px-2.5 py-0.5 rounded ${tech.level === 'Beginner' ? 'bg-blue-50 text-blue-700 border border-blue-200' : tech.level === 'Intermediate' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'}">${tech.level}</span>
-                  <button onclick="toggleNode('${tech.id}', event)" class="p-1.5 rounded-lg border transition-colors ${isCompleted ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-100 text-slate-500 border-slate-200 hover:text-slate-900'}">
-                    ${getIconSvg('check', 'w-4 h-4')}
-                  </button>
+                  <span class="text-xs text-slate-500 font-mono">⏱️ ${tech.estimatedDuration}</span>
                 </div>
 
                 <div>
-                  <h3 onclick="openTechModal('${tech.id}')" class="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors cursor-pointer">${tech.name}</h3>
+                  <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">${tech.name}</h3>
                   <p class="text-xs text-slate-600 mt-2 line-clamp-2">${tech.whyImportant}</p>
                 </div>
 
@@ -1853,9 +1795,9 @@ function renderTechnologyExplorer() {
 
               </div>
 
-              <div class="pt-4 border-t border-slate-100 mt-4 flex items-center justify-between text-xs">
-                <span class="text-slate-500 font-mono">⏱️ ${tech.estimatedDuration}</span>
-                <button onclick="openTechModal('${tech.id}')" class="text-emerald-700 font-bold hover:underline">Explore Syllabus →</button>
+              <div class="pt-4 border-t border-slate-100 mt-4 flex items-center justify-between text-xs font-bold text-emerald-700">
+                <span>View Full Syllabus</span>
+                <span class="group-hover:translate-x-1 transition-transform">Explore →</span>
               </div>
             </div>
           `;
@@ -1869,11 +1811,6 @@ function renderTechnologyExplorer() {
 function renderDashboard() {
   const currentPath = CAREER_PATHS.find(c => c.id === state.selectedCareerId) || CAREER_PATHS[0];
   const nodes = ROADMAPS[state.selectedCareerId] || [];
-  const trackProgress = getTrackProgress(state.selectedCareerId);
-  const completedCount = nodes.filter(n => state.completedNodes.has(n.id)).length;
-  const remainingCount = nodes.length - completedCount;
-  const nextSkill = getNextRecommendedSkill(state.selectedCareerId);
-  const jobScore = calculateJobReadinessScore();
 
   return `
     <section class="py-8 px-4 lg:px-8 max-w-7xl mx-auto space-y-8">
@@ -1881,110 +1818,49 @@ function renderDashboard() {
       <!-- Dashboard Title Header -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <h1 class="text-3xl font-extrabold text-slate-900">Learner Dashboard</h1>
-          <p class="text-slate-600 text-sm mt-1">Track your engineering skill acquisition, project milestones, and job readiness score.</p>
+          <h1 class="text-3xl font-extrabold text-slate-900">Career Syllabus Dashboard</h1>
+          <p class="text-slate-600 text-sm mt-1">Explore structured technology modules and learning sequences for engineering freshers.</p>
         </div>
         <div class="flex items-center gap-3">
-          <span class="text-xs text-slate-600">Current Track:</span>
+          <span class="text-xs text-slate-600">Selected Track:</span>
           <select onchange="setCareerTrack(this.value)" class="px-3.5 py-2 rounded-xl bg-white text-emerald-800 text-xs font-bold border border-emerald-200 focus:outline-none">
             ${CAREER_PATHS.map(p => `<option value="${p.id}" ${p.id === state.selectedCareerId ? 'selected' : ''}>${p.title}</option>`).join('')}
           </select>
         </div>
       </div>
 
-      <!-- Top Metric Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        
-        <!-- Track Completion Card -->
-        <div class="glass-panel p-6 rounded-2xl border border-emerald-100 bg-white space-y-2 shadow-sm">
-          <span class="text-xs text-slate-500 font-semibold block uppercase tracking-wider">Roadmap Progress</span>
-          <div class="flex items-baseline justify-between">
-            <span class="text-3xl font-extrabold text-slate-900">${trackProgress}%</span>
-            <span class="text-xs font-bold text-emerald-700">${completedCount}/${nodes.length} Completed</span>
+      <!-- Track Overview Banner -->
+      <div class="glass-panel p-6 sm:p-8 rounded-2xl border border-emerald-100 bg-white flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+        <div class="space-y-3 max-w-3xl">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 uppercase tracking-widest">${currentPath.badge}</span>
+            <span class="text-xs text-slate-500 font-medium">${nodes.length} Technology Modules</span>
           </div>
-          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-600 transition-all duration-500" style="width: ${trackProgress}%"></div>
-          </div>
+          <h2 class="text-2xl font-black text-slate-900">${currentPath.title} Overview</h2>
+          <p class="text-slate-600 text-sm leading-relaxed">${currentPath.description}</p>
         </div>
 
-        <!-- Remaining Skills Card -->
-        <div class="glass-panel p-6 rounded-2xl border border-emerald-100 bg-white space-y-2 shadow-sm">
-          <span class="text-xs text-slate-500 font-semibold block uppercase tracking-wider">Technologies Remaining</span>
-          <div class="flex items-baseline justify-between">
-            <span class="text-3xl font-extrabold text-emerald-600">${remainingCount}</span>
-            <span class="text-xs font-medium text-slate-500">Skills to master</span>
-          </div>
-          <p class="text-xs text-slate-600 font-mono">Current stage: ${nextSkill ? nextSkill.stage : 'Mastered'}</p>
-        </div>
-
-        <!-- Total Completed Skills Count -->
-        <div class="glass-panel p-6 rounded-2xl border border-emerald-100 bg-white space-y-2 shadow-sm">
-          <span class="text-xs text-slate-500 font-semibold block uppercase tracking-wider">Total Skills Mastered</span>
-          <div class="flex items-baseline justify-between">
-            <span class="text-3xl font-extrabold text-emerald-700">${state.completedNodes.size}</span>
-            <span class="text-xs text-slate-500">Across all tracks</span>
-          </div>
-          <p class="text-xs text-slate-600 font-mono">Streak: Active learner</p>
-        </div>
-
-        <!-- Job Readiness Percentage -->
-        <div class="glass-panel p-6 rounded-2xl border border-emerald-200 bg-emerald-50/60 space-y-2 shadow-sm">
-          <span class="text-xs text-emerald-800 font-semibold block uppercase tracking-wider">Job Readiness Score</span>
-          <div class="flex items-baseline justify-between">
-            <span class="text-3xl font-extrabold text-emerald-900">${jobScore}%</span>
-            <span class="text-xs font-bold text-emerald-800">${state.completedChecklist.size}/${JOB_READINESS_CHECKLIST.length} Items</span>
-          </div>
-          <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-600 transition-all duration-500" style="width: ${jobScore}%"></div>
-          </div>
-        </div>
-
+        <button onclick="setTab('roadmaps')" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 whitespace-nowrap">
+          <span>View Full Roadmap</span>
+          ${getIconSvg('external-link', 'w-4 h-4')}
+        </button>
       </div>
 
-      <!-- Action Card: Recommended Next Target Skill -->
-      ${nextSkill ? `
-        <div class="glass-panel p-6 sm:p-8 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-white flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
-          <div class="space-y-3 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
-              🎯 Recommended Next Skill for Freshers
-            </div>
-            <h2 class="text-2xl font-black text-slate-900">${nextSkill.name}</h2>
-            <p class="text-sm text-slate-600 leading-relaxed">${nextSkill.whyImportant}</p>
-            <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-500">
-              <span>Duration: ${nextSkill.estimatedDuration}</span>
-              <span>•</span>
-              <span>Level: ${nextSkill.level}</span>
-            </div>
-          </div>
-
-          <button onclick="openTechModal('${nextSkill.id}')" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 whitespace-nowrap">
-            <span>Open Syllabus & Resources</span>
-            ${getIconSvg('external-link', 'w-4 h-4')}
-          </button>
-        </div>
-      ` : ''}
-
-      <!-- Detailed Breakdown of Current Roadmap -->
+      <!-- Detailed Breakdown of Current Roadmap Syllabus -->
       <div class="glass-panel p-6 rounded-2xl border border-slate-200 bg-white space-y-6 shadow-sm">
-        <h3 class="text-xl font-bold text-slate-900">${currentPath.title} Progress Overview</h3>
+        <h3 class="text-xl font-bold text-slate-900">${currentPath.title} Syllabus Modules</h3>
 
         <div class="space-y-3">
           ${nodes.map(node => {
-            const isDone = state.completedNodes.has(node.id);
             return `
-              <div onclick="openTechModal('${node.id}')" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 flex items-center justify-between gap-4 cursor-pointer transition-colors">
-                <div class="flex items-center gap-3">
-                  <div onclick="toggleNode('${node.id}', event)" class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500 border border-slate-300'}">
-                    ${isDone ? '✓' : ''}
-                  </div>
-                  <div>
-                    <span class="text-sm font-bold text-slate-900 block">${node.name}</span>
-                    <span class="text-xs text-slate-500">${node.level} • ${node.estimatedDuration}</span>
-                  </div>
+              <div onclick="openTechModal('${node.id}')" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 flex items-center justify-between gap-4 cursor-pointer transition-colors group">
+                <div class="space-y-1">
+                  <span class="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors block">${node.name}</span>
+                  <span class="text-xs text-slate-500 font-mono">${node.level} Level • Estimated Duration: ${node.estimatedDuration}</span>
                 </div>
 
-                <span class="text-xs font-semibold px-2.5 py-1 rounded ${isDone ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-slate-200 text-slate-600'}">
-                  ${isDone ? 'Completed' : 'Pending'}
+                <span class="text-xs font-bold text-emerald-700 group-hover:underline">
+                  Open Syllabus →
                 </span>
               </div>
             `;
@@ -2037,65 +1913,42 @@ function renderResourcesHub() {
 }
 
 function renderJobReadiness() {
-  const autoChecklist = evaluateAutoChecklist();
-  const score = calculateJobReadinessScore();
-  const completedCount = autoChecklist.size;
-  const totalCount = JOB_READINESS_CHECKLIST.length;
-
-  let statusBadge = { label: "Getting Started", color: "text-slate-800", bg: "bg-slate-100 border-slate-200" };
-  if (score >= 80) statusBadge = { label: "Fully Interview Ready", color: "text-emerald-800", bg: "bg-emerald-100 border-emerald-300" };
-  else if (score >= 50) statusBadge = { label: "Strong Intermediate Progress", color: "text-emerald-900", bg: "bg-emerald-50 border-emerald-200" };
-
   return `
     <section class="py-8 px-4 lg:px-8 max-w-5xl mx-auto space-y-8">
       
-      <!-- Header Banner (No Emoji) -->
-      <div class="glass-panel p-8 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-emerald-100/50 space-y-6 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-2">
-            <span class="text-xs font-bold px-3 py-1 rounded-full ${statusBadge.bg} ${statusBadge.color} border uppercase tracking-wider">${statusBadge.label}</span>
-            <h1 class="text-3xl font-black text-slate-900">Job Readiness Checklist</h1>
-            <p class="text-slate-600 text-sm max-w-xl">Milestones are automatically verified as you progress through learning nodes, complete technical paths, and register your profile.</p>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border border-emerald-200 text-center min-w-[180px] shadow-sm">
-            <span class="text-4xl font-black text-emerald-700 block">${score}%</span>
-            <span class="text-xs text-slate-500 font-semibold">${completedCount} of ${totalCount} Verified</span>
-          </div>
-        </div>
-
-        <!-- Progress Gauge -->
-        <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden border border-slate-200">
-          <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-600 transition-all duration-500" style="width: ${score}%"></div>
+      <!-- Header Banner -->
+      <div class="glass-panel p-8 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-emerald-100/50 space-y-4 shadow-sm">
+        <div class="space-y-2">
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 uppercase tracking-wider">Career Preparation Guide</span>
+          <h1 class="text-3xl font-black text-slate-900">Job Readiness Checklist</h1>
+          <p class="text-slate-600 text-sm max-w-2xl leading-relaxed">Essential engineering career milestones to complete before technical screening, campus drives, and recruiter interviews.</p>
         </div>
       </div>
 
-      <!-- Checklist Items Grid (Automated Verification - No Manual Click) -->
+      <!-- Checklist Items Grid -->
       <div class="glass-panel p-6 rounded-2xl border border-slate-200 bg-white space-y-4 shadow-sm">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h2 class="text-xl font-bold text-slate-900">Fresher Career Milestones</h2>
-          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">Auto-Verified Requirements</span>
+          <h2 class="text-xl font-bold text-slate-900">Fresher Preparation Milestones</h2>
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">${JOB_READINESS_CHECKLIST.length} Key Target Milestones</span>
         </div>
 
         <div class="space-y-3">
-          ${JOB_READINESS_CHECKLIST.map(item => {
-            const isVerified = autoChecklist.has(item.id);
-
+          ${JOB_READINESS_CHECKLIST.map((item, idx) => {
             return `
-              <div class="p-4 rounded-xl border ${isVerified ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-slate-50/50'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all hover:border-emerald-300">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold ${isVerified ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'border-slate-300 bg-white text-slate-400'}">
-                    ${isVerified ? '✓' : '⏳'}
+                  <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center text-xs font-extrabold font-mono">
+                    #${idx + 1}
                   </div>
                   <div>
-                    <span class="text-sm font-semibold ${isVerified ? 'text-emerald-900 font-bold' : 'text-slate-700'}">${item.label}</span>
-                    ${!isVerified ? `<p class="text-xs text-slate-500 mt-0.5">Requirement: Complete corresponding roadmap nodes or register user profile to unlock.</p>` : ''}
+                    <span class="text-sm font-bold text-slate-900">${item.label}</span>
+                    <p class="text-xs text-slate-500 mt-0.5 font-medium">Recommended focus area for campus placements and technical screening drives.</p>
                   </div>
                 </div>
 
                 <div class="flex items-center gap-2 self-end sm:self-auto">
-                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded ${isVerified ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-200 text-slate-600 border border-slate-300'} uppercase tracking-wider">
-                    ${isVerified ? 'Auto-Verified ✓' : 'Pending'}
+                  <span class="text-[10px] font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 uppercase tracking-wider">
+                    ${item.category}
                   </span>
                 </div>
               </div>
@@ -2384,19 +2237,6 @@ function renderTechModal() {
           </div>
 
           <h2 class="text-3xl font-black text-slate-900">${node.name}</h2>
-        </div>
-
-        <!-- Completion Toggle Banner -->
-        <div class="p-4 rounded-xl ${isCompleted ? 'bg-emerald-50 border border-emerald-300' : 'bg-slate-50 border border-slate-200'} flex items-center justify-between gap-4">
-          <div>
-            <span class="text-sm font-bold ${isCompleted ? 'text-emerald-800' : 'text-slate-800'} block">
-              ${isCompleted ? '✓ Skill Completed' : 'Pending Skill'}
-            </span>
-            <span class="text-xs text-slate-600">Marking complete updates your overall progress percentage.</span>
-          </div>
-          <button onclick="toggleNode('${node.id}', event); closeTechModal();" class="px-4 py-2 rounded-xl text-xs font-bold ${isCompleted ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-emerald-600 text-white hover:bg-emerald-700'} transition-all shadow-sm">
-            ${isCompleted ? 'Mark Incomplete' : 'Mark Completed'}
-          </button>
         </div>
 
         <!-- Why Important -->
