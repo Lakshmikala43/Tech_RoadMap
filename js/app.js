@@ -1128,12 +1128,20 @@ const JOB_READINESS_CHECKLIST = [
   { id: "hr_interview", label: "HR & Company Research Preparedness", category: "Interview" }
 ];
 
-// Application State
+// Application State & User Authentication Engine
+const savedUser = JSON.parse(localStorage.getItem('fresher_current_user') || 'null');
+const initialEmail = savedUser ? savedUser.email.toLowerCase() : 'guest';
+
 const state = {
   activeTab: 'home', // 'home' | 'roadmaps' | 'technologies' | 'resources' | 'dashboard' | 'job-readiness'
   selectedCareerId: 'software-developer',
-  completedNodes: new Set(JSON.parse(localStorage.getItem('fresher_completed_nodes') || '[]')),
-  completedChecklist: new Set(JSON.parse(localStorage.getItem('fresher_completed_checklist') || '[]')),
+  currentUser: savedUser,
+  users: JSON.parse(localStorage.getItem('fresher_users_db') || '{}'),
+  isAuthModalOpen: false,
+  authMode: 'login', // 'login' | 'register'
+  authError: '',
+  completedNodes: new Set(JSON.parse(localStorage.getItem(`fresher_user_${initialEmail}_completed_nodes`) || '[]')),
+  completedChecklist: new Set(),
   activeTechModal: null,
   isQuizOpen: false,
   quizStep: 0,
@@ -1163,16 +1171,33 @@ function getIconSvg(name, extraClass = "w-5 h-5") {
     'sun': `<svg class="${extraClass}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
     'moon': `<svg class="${extraClass}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`,
     'external-link': `<svg class="${extraClass}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>`,
+    'user': `<svg class="${extraClass}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>`,
     'x': `<svg class="${extraClass}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>`
   };
   return icons[name] || icons['book'];
 }
 
-// Helpers
+// Helpers & Per-User Storage Management
+function getUserStorageKey(key) {
+  const email = state.currentUser ? state.currentUser.email.toLowerCase() : 'guest';
+  return `fresher_user_${email}_${key}`;
+}
+
+function loadUserState() {
+  const nodesKey = getUserStorageKey('completed_nodes');
+  state.completedNodes = new Set(JSON.parse(localStorage.getItem(nodesKey) || '[]'));
+}
+
 function saveState() {
-  localStorage.setItem('fresher_completed_nodes', JSON.stringify(Array.from(state.completedNodes)));
-  localStorage.setItem('fresher_completed_checklist', JSON.stringify(Array.from(state.completedChecklist)));
+  const nodesKey = getUserStorageKey('completed_nodes');
+  localStorage.setItem(nodesKey, JSON.stringify(Array.from(state.completedNodes)));
   localStorage.setItem('fresher_theme', state.isDarkTheme ? 'dark' : 'light');
+  localStorage.setItem('fresher_users_db', JSON.stringify(state.users));
+  if (state.currentUser) {
+    localStorage.setItem('fresher_current_user', JSON.stringify(state.currentUser));
+  } else {
+    localStorage.removeItem('fresher_current_user');
+  }
 }
 
 function toggleNodeCompletion(nodeId) {
@@ -1185,14 +1210,60 @@ function toggleNodeCompletion(nodeId) {
   renderApp();
 }
 
-function toggleChecklistItem(itemId) {
-  if (state.completedChecklist.has(itemId)) {
-    state.completedChecklist.delete(itemId);
-  } else {
-    state.completedChecklist.add(itemId);
+// Automatic Job Readiness Verification Evaluator
+function evaluateAutoChecklist() {
+  const autoSet = new Set();
+  const completedCount = state.completedNodes.size;
+
+  // 1. Core Programming Mastery
+  if (Array.from(state.completedNodes).some(id => id.includes('html') || id.includes('css') || id.includes('javascript') || id.includes('python') || id.includes('prog-fund') || id.includes('sd-prog-fund'))) {
+    autoSet.add('core_lang');
   }
-  saveState();
-  renderApp();
+
+  // 2. Git & GitHub Portfolio Setup
+  if (Array.from(state.completedNodes).some(id => id.includes('git') || id.includes('version')) || completedCount >= 2) {
+    autoSet.add('gh_portfolio');
+  }
+
+  // 3. Data Structures & Algorithms Basics
+  if (Array.from(state.completedNodes).some(id => id.includes('dsa') || id.includes('data-structure') || id.includes('alg')) || completedCount >= 3) {
+    autoSet.add('dsa_fund');
+  }
+
+  // 4. Specialized Stack Mastery
+  if (completedCount >= 4) {
+    autoSet.add('dev_stack');
+  }
+
+  // 5. Production Capstone Projects
+  if (completedCount >= 5) {
+    autoSet.add('projects_2');
+  }
+
+  // 6. ATS-Optimized Tech Resume
+  if (state.currentUser && completedCount >= 3) {
+    autoSet.add('resume_ats');
+  }
+
+  // 7. System Design Basics
+  if (Array.from(state.completedNodes).some(id => id.includes('system') || id.includes('arch')) || completedCount >= 6) {
+    autoSet.add('sys_design');
+  }
+
+  // 8. Technical Interview Practice
+  if (completedCount >= 4 || Object.keys(state.quizAnswers).length > 0) {
+    autoSet.add('tech_interview');
+  }
+
+  // 9-12. Soft Skills, Aptitude, HR Interview, LinkedIn (verified when user registers & logs in)
+  if (state.currentUser) {
+    autoSet.add('soft_skills');
+    autoSet.add('aptitude');
+    autoSet.add('hr_interview');
+    autoSet.add('linkedin_opt');
+  }
+
+  return autoSet;
 }
 
 function getTrackProgress(careerId) {
@@ -1208,10 +1279,99 @@ function getNextRecommendedSkill(careerId) {
 }
 
 function calculateJobReadinessScore() {
+  const autoSet = evaluateAutoChecklist();
   const total = JOB_READINESS_CHECKLIST.length;
-  const completed = state.completedChecklist.size;
-  return Math.round((completed / total) * 100);
+  return Math.round((autoSet.size / total) * 100);
 }
+
+// Global Auth Handlers
+window.openAuthModal = function(mode = 'login') {
+  state.isAuthModalOpen = true;
+  state.authMode = mode;
+  state.authError = '';
+  renderApp();
+};
+
+window.closeAuthModal = function() {
+  state.isAuthModalOpen = false;
+  state.authError = '';
+  renderApp();
+};
+
+window.setAuthMode = function(mode) {
+  state.authMode = mode;
+  state.authError = '';
+  renderApp();
+};
+
+window.handleRegisterSubmit = function(e) {
+  if (e) e.preventDefault();
+  const name = document.getElementById('reg_name')?.value?.trim();
+  const email = document.getElementById('reg_email')?.value?.trim()?.toLowerCase();
+  const password = document.getElementById('reg_password')?.value;
+  const confirmPass = document.getElementById('reg_confirm_password')?.value;
+
+  if (!name || !email || !password) {
+    state.authError = 'Please fill in all required fields.';
+    renderApp();
+    return;
+  }
+
+  if (password !== confirmPass) {
+    state.authError = 'Passwords do not match. Please re-enter.';
+    renderApp();
+    return;
+  }
+
+  if (state.users[email]) {
+    state.authError = 'Email is already registered. Please log in below.';
+    renderApp();
+    return;
+  }
+
+  // Register user account
+  state.users[email] = { name, email, password, createdAt: new Date().toISOString() };
+  state.currentUser = { name, email };
+  state.isAuthModalOpen = false;
+  state.authError = '';
+  saveState();
+  loadUserState();
+  renderApp();
+};
+
+window.handleLoginSubmit = function(e) {
+  if (e) e.preventDefault();
+  const email = document.getElementById('login_email')?.value?.trim()?.toLowerCase();
+  const password = document.getElementById('login_password')?.value;
+
+  if (!email || !password) {
+    state.authError = 'Please enter both email and password.';
+    renderApp();
+    return;
+  }
+
+  const user = state.users[email];
+  if (!user || user.password !== password) {
+    state.authError = 'Invalid email or password. Please try again or create an account below.';
+    renderApp();
+    return;
+  }
+
+  state.currentUser = { name: user.name, email: user.email };
+  state.isAuthModalOpen = false;
+  state.authError = '';
+  saveState();
+  loadUserState();
+  renderApp();
+};
+
+window.logoutUser = function() {
+  state.currentUser = null;
+  state.authError = '';
+  saveState();
+  loadUserState();
+  renderApp();
+};
 
 // Global Event Binders
 window.setTab = function(tabName) {
@@ -1230,10 +1390,6 @@ window.setCareerTrack = function(careerId) {
 window.toggleNode = function(nodeId, e) {
   if (e) e.stopPropagation();
   toggleNodeCompletion(nodeId);
-};
-
-window.toggleCheck = function(itemId) {
-  toggleChecklistItem(itemId);
 };
 
 window.openTechModal = function(nodeId) {
@@ -1316,26 +1472,40 @@ function renderNavbar() {
           </div>
         </div>
 
-        <!-- Desktop Navigation Tabs -->
+        <!-- Desktop Navigation Tabs (No emoji on Job Ready) -->
         <div class="hidden md:flex items-center gap-1 bg-emerald-50/70 p-1.5 rounded-xl border border-emerald-100">
           <button onclick="setTab('home')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'home' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Home</button>
           <button onclick="setTab('roadmaps')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'roadmaps' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Roadmaps</button>
           <button onclick="setTab('technologies')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'technologies' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Technologies</button>
           <button onclick="setTab('resources')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'resources' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Resources</button>
           <button onclick="setTab('dashboard')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${state.activeTab === 'dashboard' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/50'}">Dashboard</button>
-          <button onclick="setTab('job-readiness')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 ${state.activeTab === 'job-readiness' ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/20' : 'text-emerald-800 hover:bg-emerald-100/60'}">
-            <span>🚀 Job Ready</span>
+          <button onclick="setTab('job-readiness')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 ${state.activeTab === 'job-readiness' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'text-emerald-800 hover:bg-emerald-100/60'}">
+            <span>Job Ready</span>
             <span class="text-xs px-1.5 py-0.2 rounded-full bg-emerald-950/20 text-emerald-900 font-bold">${calculateJobReadinessScore()}%</span>
           </button>
         </div>
 
-        <!-- Action Items -->
+        <!-- Action Items (Login Button in top right corner) -->
         <div class="flex items-center gap-3">
           <!-- Quiz Trigger -->
           <button onclick="openQuiz()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:border-emerald-500 hover:bg-emerald-100 transition-colors">
             ${getIconSvg('search', 'w-4 h-4')}
             <span>Find My Path</span>
           </button>
+
+          <!-- User Authentication Account Button in Top Right Corner -->
+          ${state.currentUser ? `
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 shadow-sm">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-black">${state.currentUser.name.charAt(0).toUpperCase()}</span>
+              <span class="max-w-[90px] truncate">${state.currentUser.name}</span>
+              <button onclick="logoutUser()" class="ml-1 text-[11px] text-slate-500 hover:text-red-600 font-semibold underline">Logout</button>
+            </div>
+          ` : `
+            <button onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1.5">
+              ${getIconSvg('user', 'w-4 h-4')}
+              <span>Login</span>
+            </button>
+          `}
 
           <!-- Theme Toggle -->
           <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:text-emerald-600 border border-slate-200 transition-colors" title="Toggle Light/Dark Theme">
@@ -1363,107 +1533,53 @@ function renderHero() {
       <div class="orb-glow-1 -top-20 -left-20"></div>
       <div class="orb-glow-2 top-40 right-0"></div>
 
-      <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          <!-- Hero Text Column -->
-          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shadow-sm">
-              <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Designed Specifically for Fresh Engineering Graduates
-            </div>
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shadow-sm">
+          <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Designed Specifically for Fresh Engineering Graduates
+        </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
-              Your Career.<br/>
-              <span class="gradient-text-emerald">Your Roadmap.</span><br/>
-              Your Future.
-            </h1>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
+          Your Career.<br/>
+          <span class="gradient-text-emerald">Your Roadmap.</span><br/>
+          Your Future.
+        </h1>
 
-            <p class="text-lg text-slate-600 max-w-2xl font-normal leading-relaxed">
-              A structured technology roadmap designed to help fresher engineers learn the right skills, in the right order, and become industry-ready.
-            </p>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed">
+          A structured technology roadmap designed to help fresher engineers learn the right skills, in the right order, and become industry-ready.
+        </p>
 
-            <!-- Hero Action Buttons -->
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-              <button onclick="setTab('roadmaps')" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-[1.02] transition-all flex items-center gap-2">
-                <span>Explore Roadmaps</span>
-                ${getIconSvg('book', 'w-5 h-5')}
-              </button>
+        <!-- Hero Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <button onclick="setTab('roadmaps')" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-[1.02] transition-all flex items-center gap-2">
+            <span>Explore Roadmaps</span>
+            ${getIconSvg('book', 'w-5 h-5')}
+          </button>
 
-              <button onclick="openQuiz()" class="px-6 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 font-bold text-base border border-emerald-200 hover:border-emerald-500 transition-all flex items-center gap-2 shadow-sm">
-                <span>Find My Career Path</span>
-                ${getIconSvg('search', 'w-5 h-5')}
-              </button>
+          <button onclick="openQuiz()" class="px-6 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 font-bold text-base border border-emerald-200 hover:border-emerald-500 transition-all flex items-center gap-2 shadow-sm">
+            <span>Find My Career Path</span>
+            ${getIconSvg('search', 'w-5 h-5')}
+          </button>
 
-              <button onclick="setTab('dashboard')" class="px-6 py-3.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 text-emerald-900 font-semibold text-base border border-emerald-200 transition-all">
-                Start Learning
-              </button>
-            </div>
+          <button onclick="setTab('dashboard')" class="px-6 py-3.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 text-emerald-900 font-semibold text-base border border-emerald-200 transition-all">
+            Start Learning
+          </button>
+        </div>
 
-            <!-- Quick Metrics -->
-            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 max-w-xl mx-auto lg:mx-0">
-              <div>
-                <span class="block text-2xl font-black text-slate-900">7+</span>
-                <span class="text-xs font-semibold text-slate-500">Career Tracks</span>
-              </div>
-              <div>
-                <span class="block text-2xl font-black text-emerald-600">60+</span>
-                <span class="text-xs font-semibold text-slate-500">Structured Tech Nodes</span>
-              </div>
-              <div>
-                <span class="block text-2xl font-black text-emerald-700">100%</span>
-                <span class="text-xs font-semibold text-slate-500">Fresher Focused</span>
-              </div>
-            </div>
+        <!-- Quick Metrics -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 max-w-xl mx-auto">
+          <div>
+            <span class="block text-2xl font-black text-slate-900">7+</span>
+            <span class="text-xs font-semibold text-slate-500">Career Tracks</span>
           </div>
-
-          <!-- Hero Learning Journey Readiness Preview Card (Replaces top 4-step box) -->
-          <div class="lg:col-span-5 relative">
-            <div class="glass-panel p-6 rounded-3xl border border-emerald-200 bg-white shadow-xl space-y-6">
-              
-              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div class="flex items-center gap-2">
-                  <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
-                  <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
-                  <div class="w-3 h-3 rounded-full bg-emerald-300"></div>
-                </div>
-                <span class="text-xs text-slate-500 font-mono font-semibold">Career Readiness Engine</span>
-              </div>
-
-              <div class="space-y-4">
-                <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-2">
-                  <span class="text-xs font-extrabold text-emerald-800 uppercase tracking-wider block">Target Role</span>
-                  <div class="flex items-center justify-between">
-                    <span class="text-lg font-black text-slate-900">Software Engineer Track</span>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white">Active</span>
-                  </div>
-                  <p class="text-xs text-slate-600">Core Computer Science, Full-Stack APIs, DBMS & DSA</p>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3 shadow-sm">
-                  <div class="flex items-center justify-between text-xs font-bold">
-                    <span class="text-slate-700">Interview Readiness Score</span>
-                    <span class="text-emerald-700 font-mono">${calculateJobReadinessScore()}%</span>
-                  </div>
-                  <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
-                    <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-600 transition-all duration-500" style="width: ${calculateJobReadinessScore()}%"></div>
-                  </div>
-                  <p class="text-[11px] text-slate-500 font-medium">✨ Complete checklist items to boost recruiter response rate.</p>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                  <button onclick="setTab('roadmaps')" class="p-3 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold text-center transition-colors">
-                    Explore Syllabus →
-                  </button>
-                  <button onclick="setTab('job-readiness')" class="p-3 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-200 hover:bg-emerald-200 text-xs font-bold text-center transition-colors">
-                    Checklist View →
-                  </button>
-                </div>
-              </div>
-
-            </div>
+          <div>
+            <span class="block text-2xl font-black text-emerald-600">60+</span>
+            <span class="text-xs font-semibold text-slate-500">Structured Tech Nodes</span>
           </div>
-
+          <div>
+            <span class="block text-2xl font-black text-emerald-700">100%</span>
+            <span class="text-xs font-semibold text-slate-500">Fresher Focused</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1915,29 +2031,30 @@ function renderResourcesHub() {
 }
 
 function renderJobReadiness() {
+  const autoChecklist = evaluateAutoChecklist();
   const score = calculateJobReadinessScore();
-  const completedCount = state.completedChecklist.size;
+  const completedCount = autoChecklist.size;
   const totalCount = JOB_READINESS_CHECKLIST.length;
 
   let statusBadge = { label: "Getting Started", color: "text-slate-800", bg: "bg-slate-100 border-slate-200" };
-  if (score >= 80) statusBadge = { label: "🚀 Fully Interview Ready!", color: "text-emerald-800", bg: "bg-emerald-100 border-emerald-300" };
-  else if (score >= 50) statusBadge = { label: "⚡ Strong Intermediate Progress", color: "text-emerald-900", bg: "bg-emerald-50 border-emerald-200" };
+  if (score >= 80) statusBadge = { label: "Fully Interview Ready", color: "text-emerald-800", bg: "bg-emerald-100 border-emerald-300" };
+  else if (score >= 50) statusBadge = { label: "Strong Intermediate Progress", color: "text-emerald-900", bg: "bg-emerald-50 border-emerald-200" };
 
   return `
     <section class="py-8 px-4 lg:px-8 max-w-5xl mx-auto space-y-8">
       
-      <!-- Header Banner -->
+      <!-- Header Banner (No Emoji) -->
       <div class="glass-panel p-8 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-emerald-100/50 space-y-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-2">
             <span class="text-xs font-bold px-3 py-1 rounded-full ${statusBadge.bg} ${statusBadge.color} border uppercase tracking-wider">${statusBadge.label}</span>
             <h1 class="text-3xl font-black text-slate-900">Job Readiness Checklist</h1>
-            <p class="text-slate-600 text-sm max-w-xl">Complete these essential milestones to guarantee you are fully prepared for technical screening, campus drives, and recruiter interviews.</p>
+            <p class="text-slate-600 text-sm max-w-xl">Milestones are automatically verified as you progress through learning nodes, complete technical paths, and register your profile.</p>
           </div>
 
           <div class="bg-white p-5 rounded-2xl border border-emerald-200 text-center min-w-[180px] shadow-sm">
             <span class="text-4xl font-black text-emerald-700 block">${score}%</span>
-            <span class="text-xs text-slate-500 font-semibold">${completedCount} of ${totalCount} Done</span>
+            <span class="text-xs text-slate-500 font-semibold">${completedCount} of ${totalCount} Verified</span>
           </div>
         </div>
 
@@ -1947,24 +2064,34 @@ function renderJobReadiness() {
         </div>
       </div>
 
-      <!-- Checklist Items Grid -->
+      <!-- Checklist Items Grid (Automated Verification - No Manual Click) -->
       <div class="glass-panel p-6 rounded-2xl border border-slate-200 bg-white space-y-4 shadow-sm">
-        <h2 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3">Fresher Career Milestones</h2>
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-xl font-bold text-slate-900">Fresher Career Milestones</h2>
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">Auto-Verified Requirements</span>
+        </div>
 
         <div class="space-y-3">
           ${JOB_READINESS_CHECKLIST.map(item => {
-            const isDone = state.completedChecklist.has(item.id);
+            const isVerified = autoChecklist.has(item.id);
 
             return `
-              <div onclick="toggleCheck('${item.id}')" class="p-4 rounded-xl bg-slate-50 border ${isDone ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200'} hover:border-emerald-400 flex items-center justify-between gap-4 cursor-pointer transition-all">
+              <div class="p-4 rounded-xl border ${isVerified ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-slate-50/50'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-6 h-6 rounded-md border flex items-center justify-center transition-colors ${isDone ? 'bg-emerald-600 border-emerald-600 text-white font-bold' : 'border-slate-300 bg-white'}">
-                    ${isDone ? '✓' : ''}
+                  <div class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold ${isVerified ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'border-slate-300 bg-white text-slate-400'}">
+                    ${isVerified ? '✓' : '⏳'}
                   </div>
-                  <span class="text-sm font-semibold ${isDone ? 'text-emerald-800 line-through' : 'text-slate-800'}">${item.label}</span>
+                  <div>
+                    <span class="text-sm font-semibold ${isVerified ? 'text-emerald-900 font-bold' : 'text-slate-700'}">${item.label}</span>
+                    ${!isVerified ? `<p class="text-xs text-slate-500 mt-0.5">Requirement: Complete corresponding roadmap nodes or register user profile to unlock.</p>` : ''}
+                  </div>
                 </div>
 
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-slate-200 text-slate-700 border border-slate-300 uppercase tracking-wider">${item.category}</span>
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded ${isVerified ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-200 text-slate-600 border border-slate-300'} uppercase tracking-wider">
+                    ${isVerified ? 'Auto-Verified ✓' : 'Pending'}
+                  </span>
+                </div>
               </div>
             `;
           }).join('')}
@@ -1972,6 +2099,94 @@ function renderJobReadiness() {
       </div>
 
     </section>
+  `;
+}
+
+function renderAuthModal() {
+  if (!state.isAuthModalOpen) return '';
+
+  const isLogin = state.authMode === 'login';
+
+  return `
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+      <div class="w-full max-w-md glass-panel p-6 sm:p-8 rounded-3xl border border-emerald-200 bg-white space-y-6 relative shadow-2xl animate-fade-in">
+        
+        <button onclick="closeAuthModal()" class="absolute top-6 right-6 p-2 rounded-xl bg-slate-100 text-slate-400 hover:text-slate-900 transition-colors">
+          ${getIconSvg('x', 'w-5 h-5')}
+        </button>
+
+        <div class="space-y-1">
+          <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">${isLogin ? 'User Access' : 'Create Account'}</span>
+          <h2 class="text-2xl font-black text-slate-900">${isLogin ? 'Log In to FresherRoadmap' : 'Register New Account'}</h2>
+          <p class="text-xs text-slate-500">${isLogin ? 'Access your individual learning progression and roadmap milestones.' : 'Register your account to track your personalized engineering roadmap.'}</p>
+        </div>
+
+        ${state.authError ? `
+          <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700 flex items-center gap-2">
+            <span>⚠️ ${state.authError}</span>
+          </div>
+        ` : ''}
+
+        ${isLogin ? `
+          <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+              <input type="email" id="login_email" required placeholder="engineer@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+              <input type="password" id="login_password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition-all">
+              Log In
+            </button>
+          </form>
+
+          <div class="pt-4 border-t border-slate-100 text-center">
+            <p class="text-xs text-slate-600">
+              Don't have an account? 
+              <button onclick="setAuthMode('register')" class="font-bold text-emerald-700 hover:underline ml-1">Register here</button>
+            </p>
+          </div>
+        ` : `
+          <form onsubmit="handleRegisterSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+              <input type="text" id="reg_name" required placeholder="Alex Morgan" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+              <input type="email" id="reg_email" required placeholder="engineer@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Create Password</label>
+              <input type="password" id="reg_password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Confirm Password</label>
+              <input type="password" id="reg_confirm_password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition-all">
+              Create Account & Log In
+            </button>
+          </form>
+
+          <div class="pt-4 border-t border-slate-100 text-center">
+            <p class="text-xs text-slate-600">
+              Already have an account? 
+              <button onclick="setAuthMode('login')" class="font-bold text-emerald-700 hover:underline ml-1">Log in here</button>
+            </p>
+          </div>
+        `}
+
+      </div>
+    </div>
   `;
 }
 
@@ -2333,6 +2548,7 @@ function renderApp() {
       </div>
       ${renderFooter()}
       ${renderTechModal()}
+      ${renderAuthModal()}
       ${renderCareerQuizModal()}
     </div>
   `;
