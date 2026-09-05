@@ -1489,12 +1489,6 @@ function renderNavbar() {
 
         <!-- Action Items (Login Button in top right corner) -->
         <div class="flex items-center gap-3">
-          <!-- Quiz Trigger -->
-          <button onclick="openQuiz()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:border-emerald-500 hover:bg-emerald-100 transition-colors">
-            ${getIconSvg('search', 'w-4 h-4')}
-            <span>Find My Path</span>
-          </button>
-
           <!-- User Authentication Account Button in Top Right Corner -->
           ${state.currentUser ? `
             <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 shadow-sm">
@@ -1555,11 +1549,6 @@ function renderHero() {
           <button onclick="setTab('roadmaps')" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-[1.02] transition-all flex items-center gap-2">
             <span>Explore Roadmaps</span>
             ${getIconSvg('book', 'w-5 h-5')}
-          </button>
-
-          <button onclick="openQuiz()" class="px-6 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 font-bold text-base border border-emerald-200 hover:border-emerald-500 transition-all flex items-center gap-2 shadow-sm">
-            <span>Find My Career Path</span>
-            ${getIconSvg('search', 'w-5 h-5')}
           </button>
 
           <button onclick="setTab('dashboard')" class="px-6 py-3.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 text-emerald-900 font-semibold text-base border border-emerald-200 transition-all">
