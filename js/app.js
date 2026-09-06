@@ -1071,6 +1071,15 @@ const ROADMAPS = {
 
 const LEARNING_RESOURCES_DIRECTORY = [
   {
+    category: "Top Learning Portals & Tutorials",
+    icon: "book",
+    items: [
+      { name: "W3Schools Online Web Tutorials", description: "Interactive tutorials and practice labs for HTML, CSS, JS, Python, SQL, C++, Java, and DSA.", url: "https://www.w3schools.com" },
+      { name: "GeeksforGeeks Computer Science Portal", description: "Standard articles, DSA topic sheets, coding exercises, system design, and interview preparation.", url: "https://www.geeksforgeeks.org" },
+      { name: "Simplilearn Career Tutorials", description: "Structured technology crash courses, certification paths, and full stack skill guides.", url: "https://www.simplilearn.com/tutorials/" }
+    ]
+  },
+  {
     category: "Official Documentation",
     icon: "book-open",
     items: [
@@ -1111,6 +1120,84 @@ const LEARNING_RESOURCES_DIRECTORY = [
     ]
   }
 ];
+
+function getEnhancedNodeResources(node) {
+  if (!node) return [];
+  const name = (node.name || '').toLowerCase();
+  const id = (node.id || '').toLowerCase();
+
+  const resources = [...(node.recommendedResources || [])];
+
+  // 1. W3Schools Mapping
+  let w3Url = "https://www.w3schools.com/";
+  let w3Name = `W3Schools ${node.name} Tutorial`;
+  if (name.includes('python') || id.includes('python')) w3Url = "https://www.w3schools.com/python/";
+  else if (name.includes('html') || id.includes('html')) w3Url = "https://www.w3schools.com/html/";
+  else if (name.includes('css') || id.includes('css')) w3Url = "https://www.w3schools.com/css/";
+  else if (name.includes('javascript') || name.includes('js') || id.includes('javascript')) w3Url = "https://www.w3schools.com/js/";
+  else if (name.includes('react')) w3Url = "https://www.w3schools.com/react/";
+  else if (name.includes('sql') || id.includes('dbms') || name.includes('database')) w3Url = "https://www.w3schools.com/sql/";
+  else if (name.includes('data structure') || name.includes('dsa') || id.includes('dsa') || name.includes('algorithm')) w3Url = "https://www.w3schools.com/dsa/";
+  else if (name.includes('java') && !name.includes('javascript')) w3Url = "https://www.w3schools.com/java/";
+  else if (name.includes('c++') || name.includes('cpp')) w3Url = "https://www.w3schools.com/cpp/";
+  else if (name.includes('c ') || id === 'c_lang' || name === 'c programming') w3Url = "https://www.w3schools.com/c/";
+  else if (name.includes('git') || id.includes('git')) w3Url = "https://www.w3schools.com/git/";
+  else if (name.includes('node') || id.includes('node')) w3Url = "https://www.w3schools.com/nodejs/";
+  else if (name.includes('aws') || name.includes('cloud')) w3Url = "https://www.w3schools.com/aws/";
+  else if (name.includes('cyber') || name.includes('security')) w3Url = "https://www.w3schools.com/cybersecurity/";
+  else if (name.includes('data science') || name.includes('ai') || name.includes('machine learning')) w3Url = "https://www.w3schools.com/datascience/";
+  else if (name.includes('php')) w3Url = "https://www.w3schools.com/php/";
+  else if (name.includes('bootstrap')) w3Url = "https://www.w3schools.com/bootstrap/";
+  else if (name.includes('typescript')) w3Url = "https://www.w3schools.com/typescript/";
+  else w3Url = "https://www.w3schools.com/";
+
+  // 2. GeeksforGeeks Mapping
+  let gfgUrl = "https://www.geeksforgeeks.org/";
+  let gfgName = `GeeksforGeeks ${node.name} Guide`;
+  if (name.includes('python')) gfgUrl = "https://www.geeksforgeeks.org/python-programming-language/";
+  else if (name.includes('dsa') || name.includes('data structure') || name.includes('algorithm')) gfgUrl = "https://www.geeksforgeeks.org/data-structures/";
+  else if (name.includes('react')) gfgUrl = "https://www.geeksforgeeks.org/reactjs-tutorials/";
+  else if (name.includes('node')) gfgUrl = "https://www.geeksforgeeks.org/node-js/";
+  else if (name.includes('sql') || name.includes('dbms') || name.includes('database')) gfgUrl = "https://www.geeksforgeeks.org/sql-tutorial/";
+  else if (name.includes('devops') || name.includes('docker') || name.includes('kubernetes')) gfgUrl = "https://www.geeksforgeeks.org/devops-tutorial/";
+  else if (name.includes('machine learning') || name.includes('ai') || name.includes('deep learning')) gfgUrl = "https://www.geeksforgeeks.org/machine-learning/";
+  else if (name.includes('cyber') || name.includes('security') || name.includes('ethical')) gfgUrl = "https://www.geeksforgeeks.org/cyber-security-tutorial/";
+  else if (name.includes('data science') || name.includes('pandas') || name.includes('numpy')) gfgUrl = "https://www.geeksforgeeks.org/data-science/";
+  else if (name.includes('html') || name.includes('css') || name.includes('web') || name.includes('javascript')) gfgUrl = "https://www.geeksforgeeks.org/web-development/";
+  else if (name.includes('java')) gfgUrl = "https://www.geeksforgeeks.org/java/";
+  else if (name.includes('c++') || name.includes('cpp')) gfgUrl = "https://www.geeksforgeeks.org/c-plus-plus/";
+  else if (name.includes('c ') || id === 'c_lang') gfgUrl = "https://www.geeksforgeeks.org/c-programming-language/";
+  else gfgUrl = "https://www.geeksforgeeks.org/";
+
+  // 3. Simplilearn Mapping
+  let slUrl = "https://www.simplilearn.com/tutorials/";
+  let slName = `Simplilearn ${node.name} Course`;
+  if (name.includes('python')) slUrl = "https://www.simplilearn.com/tutorials/python-tutorial";
+  else if (name.includes('react')) slUrl = "https://www.simplilearn.com/tutorials/reactjs-tutorial";
+  else if (name.includes('node')) slUrl = "https://www.simplilearn.com/tutorials/nodejs-tutorial";
+  else if (name.includes('sql') || name.includes('dbms')) slUrl = "https://www.simplilearn.com/tutorials/sql-tutorial";
+  else if (name.includes('full stack') || name.includes('web') || name.includes('frontend') || name.includes('backend')) slUrl = "https://www.simplilearn.com/tutorials/full-stack-development-tutorial";
+  else if (name.includes('devops') || name.includes('docker') || name.includes('cloud') || name.includes('aws')) slUrl = "https://www.simplilearn.com/tutorials/devops-tutorial";
+  else if (name.includes('machine learning') || name.includes('ai') || name.includes('deep learning')) slUrl = "https://www.simplilearn.com/tutorials/machine-learning-tutorial";
+  else if (name.includes('cyber') || name.includes('security')) slUrl = "https://www.simplilearn.com/tutorials/cyber-security-tutorial";
+  else if (name.includes('data science') || name.includes('data analytics')) slUrl = "https://www.simplilearn.com/tutorials/data-science-tutorial";
+  else if (name.includes('java')) slUrl = "https://www.simplilearn.com/tutorials/java-tutorial";
+  else if (name.includes('c++') || name.includes('cpp') || name.includes('c ')) slUrl = "https://www.simplilearn.com/tutorials/cpp-tutorial";
+  else slUrl = "https://www.simplilearn.com/tutorials/";
+
+  // Append items if not already present
+  if (!resources.some(r => r.name.toLowerCase().includes('w3schools'))) {
+    resources.push({ name: w3Name, url: w3Url, type: "W3Schools Interactive" });
+  }
+  if (!resources.some(r => r.name.toLowerCase().includes('geeksforgeeks'))) {
+    resources.push({ name: gfgName, url: gfgUrl, type: "GeeksforGeeks Guide" });
+  }
+  if (!resources.some(r => r.name.toLowerCase().includes('simplilearn'))) {
+    resources.push({ name: slName, url: slUrl, type: "Simplilearn Course" });
+  }
+
+  return resources;
+}
 
 const JOB_READINESS_CHECKLIST = [
   { id: "cs_fund", label: "Programming Fundamentals & Logic", category: "Technical" },
@@ -1940,6 +2027,157 @@ function renderJobReadiness() {
   `;
 }
 
+function renderTechModal() {
+  if (!state.activeTechModal) return '';
+  const node = state.activeTechModal;
+
+  return `
+    <div class="fixed inset-0 z-50 flex justify-end bg-slate-900/60 backdrop-blur-sm transition-opacity">
+      <div class="w-full max-w-2xl bg-white h-full overflow-y-auto border-l border-emerald-100 p-6 sm:p-8 space-y-6 animate-slide-in relative shadow-2xl">
+        
+        <!-- Close Button -->
+        <button onclick="closeTechModal()" class="absolute top-6 right-6 p-2 rounded-xl bg-slate-100 text-slate-500 hover:text-slate-900 border border-slate-200 transition-colors">
+          ${getIconSvg('x', 'w-5 h-5')}
+        </button>
+
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">${node.category}</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded ${node.level === 'Beginner' ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-purple-50 text-purple-700 border border-purple-200'}">${node.level}</span>
+            <span class="text-xs text-slate-500 font-mono">⏱️ ${node.estimatedDuration}</span>
+          </div>
+
+          <h2 class="text-3xl font-black text-slate-900">${node.name}</h2>
+        </div>
+
+        <!-- Why Important -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-extrabold text-emerald-700 uppercase tracking-wider">Why It Is Important</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">${node.whyImportant}</p>
+        </div>
+
+        <!-- Prerequisites -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-extrabold text-emerald-700 uppercase tracking-wider">Prerequisites</h3>
+          <div class="flex flex-wrap gap-2">
+            ${node.prerequisites.map(p => `<span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-mono border border-emerald-200">${p}</span>`).join('')}
+          </div>
+        </div>
+
+        <!-- What to Learn & Key Concepts -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-extrabold text-emerald-700 uppercase tracking-wider">Syllabus & Core Topics</h3>
+          <p class="text-sm text-slate-800 leading-relaxed font-mono bg-slate-50 p-4 rounded-xl border border-slate-200">${node.whatToLearn}</p>
+        </div>
+
+        <!-- Practice & Project Suggestion -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-extrabold text-emerald-700 uppercase tracking-wider">Recommended Practice Project</h3>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+            ${node.practiceProjects.map(proj => `<p class="text-sm font-semibold text-emerald-900">💡 ${proj}</p>`).join('')}
+          </div>
+        </div>
+
+        <!-- Recommended Learning Resources -->
+        <div class="space-y-3 pt-2">
+          <h3 class="text-sm font-extrabold text-emerald-700 uppercase tracking-wider">Curated Learning Resources</h3>
+          <div class="space-y-2">
+            ${getEnhancedNodeResources(node).map(res => `
+              <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 text-xs font-semibold text-slate-900 flex items-center justify-between transition-colors group">
+                <span class="flex items-center gap-2">
+                  <span>${res.name}</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200 font-normal">${res.type}</span>
+                </span>
+                ${getIconSvg('external-link', 'w-4 h-4 text-emerald-600 group-hover:translate-x-0.5 transition-transform')}
+              </a>
+            `).join('')}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+function renderCareerQuizModal() {
+  if (!state.isQuizOpen) return '';
+
+  return `
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+      <div class="w-full max-w-xl glass-panel p-6 sm:p-8 rounded-3xl border border-emerald-100 bg-white space-y-6 relative shadow-2xl">
+        
+        <button onclick="closeQuiz()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-900">
+          ${getIconSvg('x', 'w-5 h-5')}
+        </button>
+
+        <div class="space-y-1">
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Step ${state.quizStep + 1} of 3</span>
+          <h2 class="text-2xl font-black text-slate-900">Find Your Ideal Engineering Path</h2>
+        </div>
+
+        ${state.quizStep === 0 ? `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600">What aspect of engineering excites you the most?</p>
+            <div class="space-y-2.5">
+              <button onclick="answerQuiz('interest', 'visual')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">🎨 Building visual interfaces, web apps, and user experiences</button>
+              <button onclick="answerQuiz('interest', 'server')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">⚡ Designing scalable server APIs, databases, and microservices</button>
+              <button onclick="answerQuiz('interest', 'ai')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">🤖 Training Machine Learning models, Generative AI, and data math</button>
+              <button onclick="answerQuiz('interest', 'cloud')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">☁️ Cloud architecture, DevOps pipelines, Docker & Kubernetes</button>
+              <button onclick="answerQuiz('interest', 'security')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">🛡️ Cybersecurity, ethical hacking, and protecting networks</button>
+              <button onclick="answerQuiz('interest', 'data')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">📊 Analyzing data trends, SQL queries, and BI dashboards</button>
+            </div>
+          </div>
+        ` : state.quizStep === 1 ? `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600">What is your current programming confidence level?</p>
+            <div class="space-y-2.5">
+              <button onclick="answerQuiz('level', 'beginner')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">🌱 Complete beginner - basic C / C++ or college theory</button>
+              <button onclick="answerQuiz('level', 'intermediate')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">🌿 Intermediate - comfortable writing syntax in Python/JS/Java</button>
+              <button onclick="answerQuiz('level', 'ready')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">🌳 Advanced - built basic projects, preparing for campus drives</button>
+            </div>
+          </div>
+        ` : `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600">What is your primary career target?</p>
+            <div class="space-y-2.5">
+              <button onclick="answerQuiz('goal', 'product')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">🏢 Product Startups & Big Tech MNCs</button>
+              <button onclick="answerQuiz('goal', 'generalist')" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-left text-sm font-semibold text-slate-800 transition-colors">💼 General Software Engineering / IT Consultant</button>
+            </div>
+          </div>
+        `}
+
+      </div>
+    </div>
+  `;
+}
+
+function renderFooter() {
+  return `
+    <footer class="border-t border-emerald-900/30 bg-slate-950 text-slate-300 py-12 px-4 lg:px-8 mt-20">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div class="space-y-2">
+          <div class="flex items-center justify-center md:justify-start gap-2">
+            <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold">
+              ${getIconSvg('book', 'w-5 h-5')}
+            </div>
+            <span class="text-lg font-black text-white">Fresher<span class="text-emerald-400">Roadmap</span></span>
+          </div>
+          <p class="text-xs text-slate-400">“Learn. Build. Deploy. Get Hired.” — A structured path for fresher engineers.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 font-medium">
+          <button onclick="setTab('home')" class="hover:text-emerald-400 transition-colors">Home</button>
+          <button onclick="setTab('roadmaps')" class="hover:text-emerald-400 transition-colors">Roadmaps</button>
+          <button onclick="setTab('resources')" class="hover:text-emerald-400 transition-colors">Resources</button>
+          <button onclick="setTab('dashboard')" class="hover:text-emerald-400 transition-colors">Dashboard</button>
+          <a href="https://github.com" target="_blank" class="hover:text-emerald-400 transition-colors">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" class="hover:text-emerald-400 transition-colors">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  `;
+}
+
 // Main Render Dispatcher
 function renderApp() {
   const root = document.getElementById('app');
@@ -1947,7 +2185,7 @@ function renderApp() {
 
   let mainContent = '';
   if (state.activeTab === 'home') {
-    mainContent = renderHero() + renderFresherAdviceSection();
+    mainContent = renderHero();
   } else if (state.activeTab === 'roadmaps') {
     mainContent = renderRoadmapView();
   } else if (state.activeTab === 'technologies') {
