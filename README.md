@@ -196,3 +196,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 83: Linux Cgroups v2 Memory High Watermark Throttling
 - Added engineering curriculum module 84: POSIX Shared Memory Semaphore Mutex Synchronization
 - Added engineering curriculum module 85: Virtual Memory Page Fault Demand Paging Handlers
+- Added engineering curriculum module 86: Micro-Frontend Web Component Module Federation Runtimes
