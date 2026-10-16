@@ -208,3 +208,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 95: Web Workers OffscreenCanvas Message Channel Transferables
 - Added engineering curriculum module 96: Intersection Observer Lazy Asset Hydration Pipelines
 - Added engineering curriculum module 97: Mutation Observer DOM Tree Batch Change Coalescers
+- Added engineering curriculum module 98: Resize Observer Content Box Layout Shift Calculators
