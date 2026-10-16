@@ -137,3 +137,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 24: Cryptographic Primitives HMAC & Merkle Tree Verification
 - Added engineering curriculum module 25: Dynamic Programming Knapsack & Recurrence Solvers
 - Added engineering curriculum module 26: Memory Pool Slab Allocators & Pointer Arithmetic
+- Added engineering curriculum module 27: Graph Topology Tarjan Strongly Connected Components
