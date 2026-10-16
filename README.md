@@ -188,3 +188,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 75: Spatial Octree 3D Frustum Culling & Raycast Traversal
 - Added engineering curriculum module 76: Behavior Tree Composite Selector & Sequence Task Nodes
 - Added engineering curriculum module 77: Finite State Machine Hierarchical State Transition Maps
+- Added engineering curriculum module 78: Automated Testing Flaky Run Statistical Root Cause
