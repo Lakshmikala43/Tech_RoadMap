@@ -173,3 +173,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 60: Convex Hull Graham Scan & Rotating Calipers Diameter
 - Added engineering curriculum module 61: Segment Tree Lazy Propagation Interval Query Solvers
 - Added engineering curriculum module 62: Fenwick Binary Indexed Tree Prefix Sum Optimizations
+- Added engineering curriculum module 63: Disjoint Set Union by Rank & Path Compression Data
