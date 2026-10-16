@@ -126,3 +126,4 @@ make docker-run    # Launch Docker container
 ## 📄 License & Usage
 
 Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers.
+- Added engineering curriculum module 16: Systems Architecture & Multi-Core Concurrency Models
