@@ -150,3 +150,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 37: Redis Sorted Set SkipList & Radix Tree Operations
 - Added engineering curriculum module 38: Kubernetes Pod Reconciliation & CRD State Controllers
 - Added engineering curriculum module 39: GraphQL AST Field Resolvers & DataLoader Batching
+- Added engineering curriculum module 40: WebSocket Framing Protocol & Ping Pong KeepAlive Masks
