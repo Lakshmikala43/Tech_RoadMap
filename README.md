@@ -189,3 +189,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 76: Behavior Tree Composite Selector & Sequence Task Nodes
 - Added engineering curriculum module 77: Finite State Machine Hierarchical State Transition Maps
 - Added engineering curriculum module 78: Automated Testing Flaky Run Statistical Root Cause
+- Added engineering curriculum module 79: Chaos Engineering Latency Injection & Failure Budgets
