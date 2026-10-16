@@ -214,3 +214,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 101: CORS Preflight Headers & Access-Control Verification
 - Added engineering curriculum module 102: Cross-Site Scripting DOM Sanitization Tree Walkers
 - Added engineering curriculum module 103: SQL Injection Lexical Tokenizer AST Guardrails
+- Added engineering curriculum module 104: Server-Side Request Forgery Private Subnet Blockers
