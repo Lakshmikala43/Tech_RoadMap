@@ -129,3 +129,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 16: Systems Architecture & Multi-Core Concurrency Models
 - Added engineering curriculum module 17: Reactive Event-Driven Microservices & Sagas
 - Added engineering curriculum module 18: Distributed Cache Invalidation & Write-Through Buffers
+- Added engineering curriculum module 19: Relational Algebra Query Execution & Join Cost Optimization
