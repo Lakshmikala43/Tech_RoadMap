@@ -203,3 +203,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 90: Service Worker Offline Cache Storage Quotas & Eviction
 - Added engineering curriculum module 91: IndexedDB Object Store Cursor Key Range Traversers
 - Added engineering curriculum module 92: Web Audio API AudioNode Graph Signal Modulators
+- Added engineering curriculum module 93: Canvas 2D Path Rasterization & Bezier Curve Interpolation
