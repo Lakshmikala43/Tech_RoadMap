@@ -178,3 +178,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 65: Maximum Bipartite Matching Hopcroft-Karp Algorithms
 - Added engineering curriculum module 66: Network Flow Dinic Blocking Flow Augmenting Paths
 - Added engineering curriculum module 67: Simulated Annealing Global Optimization Heuristics
+- Added engineering curriculum module 68: Genetic Algorithm Population Crossover Mutation Matrix
