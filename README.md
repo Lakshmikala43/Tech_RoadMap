@@ -190,3 +190,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 77: Finite State Machine Hierarchical State Transition Maps
 - Added engineering curriculum module 78: Automated Testing Flaky Run Statistical Root Cause
 - Added engineering curriculum module 79: Chaos Engineering Latency Injection & Failure Budgets
+- Added engineering curriculum module 80: Prometheus Metric Exporter Gauge & Histogram Counters
