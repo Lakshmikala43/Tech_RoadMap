@@ -148,3 +148,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 35: Raft Leader Election & State Machine Replication
 - Added engineering curriculum module 36: Kafka Partition Consumer Group Rebalancing Protocols
 - Added engineering curriculum module 37: Redis Sorted Set SkipList & Radix Tree Operations
+- Added engineering curriculum module 38: Kubernetes Pod Reconciliation & CRD State Controllers
