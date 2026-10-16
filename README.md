@@ -155,3 +155,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 42: OAuth2 PKCE Flow & JWT Ed25519 Token Signing
 - Added engineering curriculum module 43: Bloom Filter False Positive Minimization & Bit Arrays
 - Added engineering curriculum module 44: Consistent Hashing Ring & Virtual Node Partitioning
+- Added engineering curriculum module 45: B-Tree Page Splitting & Write-Ahead Logging ARIES
