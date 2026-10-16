@@ -222,3 +222,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 109: Multi-Region Distributed Database Read-Replica Synchronization
 - Added engineering curriculum module 110: Automated Incident Escalation Pager Alert Triage Heuristics
 - Added engineering curriculum module 111: Distributed Consensus Raft Heartbeat & Quorum Majority State
+- Added engineering curriculum module 112: Zero-Knowledge Rollup Batch Verification Cryptographic Circuit
