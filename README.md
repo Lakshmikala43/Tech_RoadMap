@@ -130,3 +130,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 17: Reactive Event-Driven Microservices & Sagas
 - Added engineering curriculum module 18: Distributed Cache Invalidation & Write-Through Buffers
 - Added engineering curriculum module 19: Relational Algebra Query Execution & Join Cost Optimization
+- Added engineering curriculum module 20: Transaction Isolation Snapshot Anomalies & 2PL Locks
