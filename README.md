@@ -152,3 +152,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 39: GraphQL AST Field Resolvers & DataLoader Batching
 - Added engineering curriculum module 40: WebSocket Framing Protocol & Ping Pong KeepAlive Masks
 - Added engineering curriculum module 41: Time Series Downsampling & T-Digest Quantile Estimators
+- Added engineering curriculum module 42: OAuth2 PKCE Flow & JWT Ed25519 Token Signing
