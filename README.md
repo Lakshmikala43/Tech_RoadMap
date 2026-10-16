@@ -167,3 +167,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 54: Database Boyce-Codd Normal Form Dependency Analyzers
 - Added engineering curriculum module 55: Markov Decision Process Value Iteration Solvers
 - Added engineering curriculum module 56: Bayesian Belief Network Conditional Probability Tables
+- Added engineering curriculum module 57: Dijkstra Shortest Path Fibonacci Heap Optimizations
