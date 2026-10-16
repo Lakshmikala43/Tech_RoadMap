@@ -132,3 +132,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 19: Relational Algebra Query Execution & Join Cost Optimization
 - Added engineering curriculum module 20: Transaction Isolation Snapshot Anomalies & 2PL Locks
 - Added engineering curriculum module 21: Zero-Copy Memory IO & Kernel Ring Buffers
+- Added engineering curriculum module 22: Lexical Analysis & Abstract Syntax Tree Parsers
