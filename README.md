@@ -210,3 +210,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 97: Mutation Observer DOM Tree Batch Change Coalescers
 - Added engineering curriculum module 98: Resize Observer Content Box Layout Shift Calculators
 - Added engineering curriculum module 99: Performance Navigation Timing Resource Metrics Decoders
+- Added engineering curriculum module 100: Content Security Policy Nonce & Hash Directives Verifier
