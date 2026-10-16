@@ -233,3 +233,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 120: Real-Time Telemetry Anomaly Detection & Exponential Smoothing
 - Added engineering curriculum module 121: Compiler Intermediate Representation Control Flow Graph Optimizers
 - Added engineering curriculum module 122: Network Socket Epoll Non-Blocking Event Dispatcher Runtime
+- Added engineering curriculum module 123: Geospatial Spatial Indexing R-Tree Bounding Box Intersection Solvers
