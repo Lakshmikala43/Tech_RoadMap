@@ -144,3 +144,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 31: Linear Algebra Matrix QR Decompositions & Eigenvalues
 - Added engineering curriculum module 32: WebRTC Peer Connection SDP Negotiation & STUN Buffers
 - Added engineering curriculum module 33: Full-Text Search Inverted Index & BM25 Ranking
+- Added engineering curriculum module 34: Log-Structured Merge Tree MemTable & SSTable Compaction
