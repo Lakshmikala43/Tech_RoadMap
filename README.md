@@ -193,3 +193,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 80: Prometheus Metric Exporter Gauge & Histogram Counters
 - Added engineering curriculum module 81: OpenTelemetry Distributed Trace Span Propagators
 - Added engineering curriculum module 82: Container Seccomp Filter BPF Syscall Enforcement
+- Added engineering curriculum module 83: Linux Cgroups v2 Memory High Watermark Throttling
