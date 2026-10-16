@@ -182,3 +182,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 69: Hidden Markov Model Viterbi Path Decoding Engine
 - Added engineering curriculum module 70: Kalman Filter State Estimation & Gaussian Covariance
 - Added engineering curriculum module 71: Particle Filter Sequential Monte Carlo Resampling
+- Added engineering curriculum module 72: Fast Fourier Transform Cooley-Tukey Signal Analyzers
