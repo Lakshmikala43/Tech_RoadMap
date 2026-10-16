@@ -225,3 +225,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 112: Zero-Knowledge Rollup Batch Verification Cryptographic Circuit
 - Added engineering curriculum module 113: WebAssembly SIMD Vector Math & Matrix Multiplication Pipeline
 - Added engineering curriculum module 114: Career Mastery Comprehensive Engineering Capstone Integration
+- Added engineering curriculum module 115: Distributed Event Stream Partitioning & Offset Consumer Groups
