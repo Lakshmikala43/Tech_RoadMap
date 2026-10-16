@@ -212,3 +212,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 99: Performance Navigation Timing Resource Metrics Decoders
 - Added engineering curriculum module 100: Content Security Policy Nonce & Hash Directives Verifier
 - Added engineering curriculum module 101: CORS Preflight Headers & Access-Control Verification
+- Added engineering curriculum module 102: Cross-Site Scripting DOM Sanitization Tree Walkers
