@@ -159,3 +159,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 46: Vector Similarity Cosine Search & HNSW Graph Indexing
 - Added engineering curriculum module 47: Garbage Collection Generational Heap Partitioning
 - Added engineering curriculum module 48: Linux Epoll Edge-Triggered IO Multiplexing Models
+- Added engineering curriculum module 49: HTTP/3 QUIC Connection Migration & Packet Encoders
