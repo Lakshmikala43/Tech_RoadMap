@@ -163,3 +163,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 50: TLS 1.3 Handshake Key Exchange & Session Tickets
 - Added engineering curriculum module 51: Compiler Optimization Dead Code Elimination & CFG
 - Added engineering curriculum module 52: Operating System CFS Scheduler Red-Black Tree Runqueues
+- Added engineering curriculum module 53: TCP Congestion Control BBR Pacing & Cubic RTT Windows
