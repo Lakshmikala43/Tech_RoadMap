@@ -170,3 +170,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 57: Dijkstra Shortest Path Fibonacci Heap Optimizations
 - Added engineering curriculum module 58: Aho-Corasick Multi-Pattern Trie String Automata
 - Added engineering curriculum module 59: Huffman Optimal Variable Length Prefix Code Trees
+- Added engineering curriculum module 60: Convex Hull Graham Scan & Rotating Calipers Diameter
