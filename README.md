@@ -201,3 +201,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 88: CSS Grid Layout Two-Dimensional Matrix Track Solvers
 - Added engineering curriculum module 89: WebAssembly Bytecode Stack Instruction Translators
 - Added engineering curriculum module 90: Service Worker Offline Cache Storage Quotas & Eviction
+- Added engineering curriculum module 91: IndexedDB Object Store Cursor Key Range Traversers
