@@ -184,3 +184,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 71: Particle Filter Sequential Monte Carlo Resampling
 - Added engineering curriculum module 72: Fast Fourier Transform Cooley-Tukey Signal Analyzers
 - Added engineering curriculum module 73: Audio Digital Signal Processing IIR Filter Convolutions
+- Added engineering curriculum module 74: Physics Rigid Body Collision Impulse & Angular Momentum
