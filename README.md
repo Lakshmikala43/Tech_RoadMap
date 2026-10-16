@@ -135,3 +135,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 22: Lexical Analysis & Abstract Syntax Tree Parsers
 - Added engineering curriculum module 23: Spatial Quadtree & R-Tree Geospatial Indices
 - Added engineering curriculum module 24: Cryptographic Primitives HMAC & Merkle Tree Verification
+- Added engineering curriculum module 25: Dynamic Programming Knapsack & Recurrence Solvers
