@@ -205,3 +205,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 92: Web Audio API AudioNode Graph Signal Modulators
 - Added engineering curriculum module 93: Canvas 2D Path Rasterization & Bezier Curve Interpolation
 - Added engineering curriculum module 94: WebGL Shader Pipeline Matrix Transformation Uniforms
+- Added engineering curriculum module 95: Web Workers OffscreenCanvas Message Channel Transferables
