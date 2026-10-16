@@ -141,3 +141,4 @@ Proprietary / Closed Source. All Rights Reserved. Designed for Fresher Engineers
 - Added engineering curriculum module 28: Event Sourcing CQRS Materialized View Projections
 - Added engineering curriculum module 29: Rate Limiting Leaky Bucket & Sliding Log Telemetry
 - Added engineering curriculum module 30: Service Mesh Sidecar Proxy & Circuit Breaker Tracing
+- Added engineering curriculum module 31: Linear Algebra Matrix QR Decompositions & Eigenvalues
