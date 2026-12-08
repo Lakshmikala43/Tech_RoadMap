@@ -1697,7 +1697,7 @@ function renderRoadmapView() {
 
   return `
     <section class="py-8 px-4 lg:px-8 max-w-7xl mx-auto">
-      
+
       <!-- Track Switcher Pills -->
       <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
         ${CAREER_PATHS.map(path => `
@@ -1727,7 +1727,7 @@ function renderRoadmapView() {
 
           return `
             <div class="relative pl-12 sm:pl-16">
-              
+
               <!-- Vertical Timeline Connecting Line -->
               ${index < nodes.length - 1 ? `<div class="node-line-vertical"></div>` : ''}
 
@@ -1739,7 +1739,7 @@ function renderRoadmapView() {
               <!-- Technology Node Card -->
               <div onclick="openTechModal('${node.id}')" class="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 bg-white hover:border-emerald-400 transition-all cursor-pointer group shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  
+
                   <div class="space-y-2 max-w-3xl">
                     <div class="flex flex-wrap items-center gap-2">
                       <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${stageInfo.title}</span>
@@ -1797,7 +1797,7 @@ function renderTechnologyExplorer() {
 
   return `
     <section class="py-8 px-4 lg:px-8 max-w-7xl mx-auto space-y-8">
-      
+
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto space-y-2">
         <h1 class="text-3xl font-extrabold text-slate-900">Technology Knowledge Base</h1>
@@ -1806,7 +1806,7 @@ function renderTechnologyExplorer() {
 
       <!-- Search & Filter Control Bar -->
       <div class="glass-panel p-4 rounded-2xl border border-emerald-100 bg-white shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
-        
+
         <!-- Search Input -->
         <div class="relative w-full md:w-96">
           <input type="text" value="${state.searchQuery}" oninput="state.searchQuery = this.value; renderApp();" placeholder="Search React, Python, Docker, SQL..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 text-slate-900 placeholder-slate-400 text-sm border border-slate-200 focus:border-emerald-500 focus:outline-none" />
@@ -1817,7 +1817,7 @@ function renderTechnologyExplorer() {
 
         <!-- Filter Dropdowns -->
         <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
-          
+
           <select onchange="state.filterDifficulty = this.value; renderApp();" class="px-3.5 py-2.5 rounded-xl bg-slate-50 text-slate-800 text-xs font-semibold border border-slate-200 focus:outline-none">
             <option value="all" ${state.filterDifficulty === 'all' ? 'selected' : ''}>All Difficulty Levels</option>
             <option value="beginner" ${state.filterDifficulty === 'beginner' ? 'selected' : ''}>Beginner</option>
@@ -1840,7 +1840,7 @@ function renderTechnologyExplorer() {
           return `
             <div onclick="openTechModal('${tech.id}')" class="glass-panel p-6 rounded-2xl border border-slate-200 bg-white hover:border-emerald-500 transition-all flex flex-col justify-between group shadow-sm cursor-pointer">
               <div class="space-y-4">
-                
+
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold px-2.5 py-0.5 rounded ${tech.level === 'Beginner' ? 'bg-blue-50 text-blue-700 border border-blue-200' : tech.level === 'Intermediate' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'}">${tech.level}</span>
                   <span class="text-xs text-slate-500 font-mono">⏱️ ${tech.estimatedDuration}</span>
@@ -1880,7 +1880,7 @@ function renderDashboard() {
 
   return `
     <section class="py-8 px-4 lg:px-8 max-w-7xl mx-auto space-y-8">
-      
+
       <!-- Dashboard Title Header -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
@@ -1941,7 +1941,7 @@ function renderDashboard() {
 function renderResourcesHub() {
   return `
     <section class="py-8 px-4 lg:px-8 max-w-7xl mx-auto space-y-8">
-      
+
       <div class="text-center max-w-3xl mx-auto space-y-2">
         <h1 class="text-3xl font-extrabold text-slate-900">Recommended Fresher Learning Resources</h1>
         <p class="text-slate-600 text-sm">Free platforms, official documentation, YouTube channels, and practice sites curated for fresher engineers.</p>
@@ -1981,7 +1981,7 @@ function renderResourcesHub() {
 function renderJobReadiness() {
   return `
     <section class="py-8 px-4 lg:px-8 max-w-5xl mx-auto space-y-8">
-      
+
       <!-- Header Banner -->
       <div class="glass-panel p-8 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-emerald-100/50 space-y-4 shadow-sm">
         <div class="space-y-2">
@@ -2034,7 +2034,7 @@ function renderTechModal() {
   return `
     <div class="fixed inset-0 z-50 flex justify-end bg-slate-900/60 backdrop-blur-sm transition-opacity">
       <div class="w-full max-w-2xl bg-white h-full overflow-y-auto border-l border-emerald-100 p-6 sm:p-8 space-y-6 animate-slide-in relative shadow-2xl">
-        
+
         <!-- Close Button -->
         <button onclick="closeTechModal()" class="absolute top-6 right-6 p-2 rounded-xl bg-slate-100 text-slate-500 hover:text-slate-900 border border-slate-200 transition-colors">
           ${getIconSvg('x', 'w-5 h-5')}
@@ -2105,7 +2105,7 @@ function renderCareerQuizModal() {
   return `
     <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
       <div class="w-full max-w-xl glass-panel p-6 sm:p-8 rounded-3xl border border-emerald-100 bg-white space-y-6 relative shadow-2xl">
-        
+
         <button onclick="closeQuiz()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-900">
           ${getIconSvg('x', 'w-5 h-5')}
         </button>
