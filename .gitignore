@@ -2,3 +2,9 @@ node_modules/
 coverage/
 .DS_Store
 *.log
+
+# PRFlow security & environment ignores
+.env
+.env.local
+*.key
+*.pem
